@@ -167,18 +167,18 @@ const ContactForm = () => {
         {/* Left Side: Images & Logos */}
         <div className="contact-left">
           <div className="robot-image-container">
-            <img src="Images/Contactus/Robo.jpg" alt="DevicePulse IoT Robot" className="robot-img" />
+            <img src="images/Contactus/Robo.jpg" alt="DevicePulse IoT Robot" className="robot-img" />
           </div>
           
           <div className="trust-section">
             <h3>Trusted and Loved by our <span>Customers</span></h3>
             <div className="logos-grid">
-              <div className="logo-item"><img src="Images/Home/aws.png" alt="AWS" /></div>
-              <div className="logo-item"><img src="Images/Home/azure.png" alt="Azure" /></div>
-              <div className="logo-item"><img src="Images/Home/googlecloud.png" alt="Google Cloud" /></div>
-              <div className="logo-item"><img src="Images/Home/kubernetes.png" alt="Kubernetes" /></div>
-              <div className="logo-item"><img src="Images/Home/databricks.png" alt="Databricks" /></div>
-              <div className="logo-item"><img src="Images/Home/snowflake.png" alt="Snowflake" /></div>
+              <div className="logo-item"><img src="images/Home/aws.png" alt="AWS" /></div>
+              <div className="logo-item"><img src="images/Home/azure.png" alt="Azure" /></div>
+              <div className="logo-item"><img src="images/Home/googlecloud.png" alt="Google Cloud" /></div>
+              <div className="logo-item"><img src="images/Home/kubernetes.png" alt="Kubernetes" /></div>
+              <div className="logo-item"><img src="images/Home/databricks.png" alt="Databricks" /></div>
+              <div className="logo-item"><img src="images/Home/snowflake.png" alt="Snowflake" /></div>
             </div>
           </div>
         </div>
