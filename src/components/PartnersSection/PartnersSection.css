@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Container styling */
+.partners-container {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6f8; /* Matches the subtle off-white background */
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* "PARTNERS" Badge */
+.partners-tag {
+  background-color: #e3effd;
+  border: 1px solid #b2d3fd;
+  border-radius: 20px;
+  padding: 4px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag-dot {
+ width: 8px;
+  height: 8px;
+  background-color: #10C45D;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  animation: pulse-green 2s infinite;
+}
+
+.tag-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2a7ced; /* Primary Blue */
+  letter-spacing: 0.5px;
+}
+
+/* Headings */
+.partners-heading {
+  font-size: 32px;
+  font-weight: 600;
+  color: #2b2c2c; 
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+.highlight-blue {
+  color: #2a7ced; 
+}
+
+.partners-subtext {
+  font-size: 16px;
+  font-weight: 400;
+  color: #64748b; 
+  margin: 0 0 48px 0;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.partners-subtext strong {
+  color: #2b2c2c;
+  font-weight: 600;
+}
+
+/* Logos Grid Layout */
+.partners-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Individual Logo Card wrapper */
+.logo-card {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 140px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.logo-card:hover {
+  transform: translateY(-2px);
+}
+
+.partner-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Tablets (max-width: 992px) */
+@media (max-width: 992px) {
+  .partners-heading {
+    font-size: 28px;
+  }
+  
+  .partners-grid {
+    gap: 16px;
+    max-width: 90%;
+  }
+  
+  .logo-card {
+    width: 130px;
+    height: 75px;
+  }
+}
+
+/* Mobile Devices (max-width: 576px) */
+@media (max-width: 576px) {
+  .partners-container {
+    padding: 40px 16px;
+  }
+
+  .partners-heading {
+    font-size: 22px;
+  }
+
+  .partners-subtext {
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .logo-card {
+    width: 100%; 
+    height: 70px;
+    padding: 10px 16px;
+  }
+}

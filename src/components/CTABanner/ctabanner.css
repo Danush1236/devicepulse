@@ -1,0 +1,312 @@
+
+:root {
+  --color-brand-primary: #2A7CED;
+  --color-brand-primary-rgb: 42, 124, 237;
+  --color-bg-surface: #0B0B0C;
+  --color-text-main: #FFFFFF;
+  --color-text-muted: #E2E2E5;
+  --color-text-accent: #2B2C2C;
+  
+  --font-primary: 'Poppins', sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.pulse-cta {
+  font-family: var(--font-primary);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 16px;
+  color: var(--color-text-main);
+}
+
+.pulse-cta__wrapper {
+  background-color: var(--color-bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column; 
+  justify-content: flex-start;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .pulse-cta__wrapper {
+    padding: 56px 48px;
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pulse-cta__wrapper {
+    flex-direction: row; 
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 96px;
+    min-height: 380px;
+    height: auto;
+    gap: 0;
+  }
+}
+
+.pulse-cta__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  opacity: 0;
+  transform: translate3d(0, -30px, 0); 
+  animation: pulseFadeInDown 1.2s var(--ease-out-expo) forwards;
+}
+
+@media (min-width: 1024px) {
+  .pulse-cta__content {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 55%;
+  }
+}
+
+.pulse-cta__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(var(--color-brand-primary-rgb), 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.pulse-cta__badge-indicator {
+ width: 8px;
+  height: 8px;
+  background-color: #10C45D;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  animation: pulse-green 2s infinite;
+}
+
+.pulse-cta__badge-indicator::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: #10C45D;
+  animation: indicatorPulse 2s infinite ease-out;
+}
+
+.pulse-cta__badge-text {
+  color: #8E8E93;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.pulse-cta__title {
+  color: var(--color-text-main);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px 0;
+}
+
+@media (min-width: 768px) {
+  .pulse-cta__title {
+    font-size: 32px;
+  }
+}
+
+.pulse-cta__description {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0 0 32px 0;
+  max-width: 480px;
+}
+
+.pulse-cta__brand-highlight {
+  color: var(--color-text-main);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .pulse-cta__description {
+    font-size: 15px;
+  }
+}
+
+.pulse-cta__btn {
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-main);
+  border: none;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 36px;
+  border-radius: 32px;
+  cursor: pointer;
+  position: relative;
+  z-index: 20; 
+
+  will-change: transform;
+}
+
+.pulse-cta__btn:hover {
+  background-color: #3b8bf5;
+}
+
+.pulse-cta__btn:active {
+  transform: translate3d(0, -1px, 0) scale(0.98);
+}
+
+/* Design components */
+.pulse-cta__visual {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .pulse-cta__visual {
+    height: 220px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pulse-cta__visual {
+    height: 100%;
+    width: 40%;
+    justify-content: flex-end;
+    position: absolute;
+    right: 96px;
+    top: 0;
+    bottom: 0;
+  }
+}
+
+.pulse-cta__grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+  mask-image: radial-gradient(circle at center, black 60%, transparent 95%);
+  -webkit-mask-image: radial-gradient(circle at center, black 60%, transparent 95%);
+}
+
+@media (min-width: 1024px) {
+  .pulse-cta__grid {
+    inset: -20px;
+    mask-image: radial-gradient(circle at right center, black 40%, transparent 85%);
+    -webkit-mask-image: radial-gradient(circle at right center, black 40%, transparent 85%);
+  }
+}
+
+.pulse-cta__card {
+  position: absolute;
+  width: 120px;
+  height: 78px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(42, 124, 237, 0.8) 0%, rgba(13, 79, 166, 0.4) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  will-change: transform;
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  .pulse-cta__card {
+    width: 180px;
+    height: 115px;
+  }
+}
+
+.pulse-cta__card--back {
+  transform: translate3d(-20px, -15px, 0);
+  animation: 
+    pulseFloatBack 8s var(--ease-in-out-smooth) infinite, 
+    pulseFadeIn 1.5s var(--ease-out-expo) 0.2s forwards;
+}
+
+.pulse-cta__card--front {
+  transform: translate3d(20px, 15px, 0);
+  z-index: 2;
+  background: linear-gradient(135deg, rgba(42, 124, 237, 0.9) 0%, rgba(10, 64, 138, 0.5) 100%);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  animation: 
+    pulseFloatFront 8s var(--ease-in-out-smooth) infinite, 
+    pulseFadeIn 1.5s var(--ease-out-expo) 0.4s forwards;
+}
+
+@media (min-width: 1024px) {
+  .pulse-cta__card--back {
+    right: 120px;
+    top: 30%;
+    transform: translate3d(0, 0, 0);
+  }
+  .pulse-cta__card--front {
+    right: 30px;
+    top: 48%;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* animation Loop */
+@keyframes pulseFadeInDown {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulseFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes indicatorPulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes pulseFloatBack {
+  0%, 100% { transform: translate3d(-20px, -15px, 0) scale(1); }
+  50% { transform: translate3d(-18px, -10px, 0) scale(1.02); }
+}
+
+@keyframes pulseFloatFront {
+  0%, 100% { transform: translate3d(20px, 15px, 0) scale(1); }
+  50% { transform: translate3d(18px, 8px, 0) scale(0.98); }
+}
+
+@media (min-width: 1024px) {
+  @keyframes pulseFloatBack {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(4px, -10px, 0) rotate(-1deg); }
+  }
+  @keyframes pulseFloatFront {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(-4px, -14px, 0) rotate(1deg); }
+  }
+}

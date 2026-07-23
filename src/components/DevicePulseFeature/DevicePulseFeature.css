@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.device-pulse-section {
+  font-family: 'Poppins', sans-serif;
+  background-color: #F8FAFC;
+  color: #2B2C2C;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dp-container {
+  max-width: 1100px;
+  width: 100%;
+  height: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Badge Styling */
+.dp-badge-wrapper {
+  margin-bottom: 16px;
+}
+
+.dp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #E6F0FD;
+  color: #2A7CED;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+}
+
+.dp-badge-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10C45D;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  animation: pulse-green 2s infinite;
+}
+
+/* Titles */
+.dp-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #2B2C2C;
+}
+
+.dp-highlight {
+  color: #2A7CED;
+}
+
+.dp-subtitle {
+  font-size: 16px;
+  color: #64748B;
+  margin: 0 0 32px 0;
+  max-width: 1000px;
+  line-height: 1.5;
+}
+
+/* Tabs Carousel Selector */
+.dp-carousel-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 1400px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.dp-arrow-btn {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #64748B;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dp-arrow-btn:hover {
+  background: #F1F5F9;
+  color: #2B2C2C;
+  border-color: #CBD5E1;
+}
+
+.dp-tabs-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding: 4px;
+  scrollbar-width: none; 
+}
+
+.dp-tabs-container::-webkit-scrollbar {
+  display: none; 
+}
+
+.dp-tab-item {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 32px;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748B;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  font-family: 'Poppins', sans-serif;
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.dp-tab-item:hover {
+  background-color: #F8FAFC;
+  color: #2A7CED;
+}
+
+.dp-tab-item.active {
+  background-color: #FFFFFF;
+  border: 2px solid #2A7CED;
+  color: #2A7CED;
+  font-weight: 600;
+  padding: 13px 23px; 
+}
+
+
+.dp-browser-mockup {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  /* Soft Apple-style window shadow */
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15), 0 15px 25px -10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+/* Modern Safari Unified Toolbar background (Light macOS Theme) */
+.dp-browser-header {
+  background: linear-gradient(to bottom, #EFEFEF, #E5E5E5);
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #CBCBCB;
+  position: relative;
+  user-select: none;
+}
+
+/* Groups Controls and Arrow navigations on the Left wing */
+.dp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 2;
+}
+
+.dp-window-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.dp-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Exact Apple Window Button Colors with subtle borders */
+.dp-dot.close { background-color: #FF5F56; border: 0.5px solid #E0443E; }
+.dp-dot.minimize { background-color: #FFBD2E; border: 0.5px solid #DEA123; }
+.dp-dot.maximize { background-color: #27C93F; border: 0.5px solid #1AAB29; }
+
+.dp-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dp-nav-arrow {
+  color: #6B7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.dp-nav-arrow:hover {
+  color: #111827;
+  opacity: 1;
+}
+
+/* Perfectly Centered Apple Safari Search Field Box */
+.dp-address-input {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 38%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #4B5563;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.dp-lock-icon {
+  display: flex;
+  align-items: center;
+  color: #2A7CED; 
+}
+
+.dp-url-text {
+  color: #1F2937;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+}
+
+/* Right Side Utilities Tray */
+.dp-browser-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #555555;
+  z-index: 2;
+}
+
+.dp-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
+}
+
+.dp-action-icon:hover {
+  opacity: 1;
+  color: #111827;
+}
+
+/* Viewport Area */
+.dp-browser-viewport {
+  background-color: #000000;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dp-video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Footer CTAs */
+.dp-bottom-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 800px;
+}
+
+.dp-cta-text {
+  font-size: 15px;
+  color: #64748B;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dp-cta-button {
+  background-color: #2A7CED;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 32px;
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.dp-cta-button:hover {
+  background-color: #1A6CDD;
+}
+
+.dp-cta-button:active {
+  transform: scale(0.98);
+}
+
+/* --- Responsive Breakpoints --- */
+
+@media (max-width: 1024px) {
+  .dp-title {
+    font-size: 28px;
+  }
+  
+  .dp-tab-item {
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+  
+  .dp-address-input {
+    width: 45%;
+  }
+}
+
+/* Mobile Screen Adjustments */
+@media (max-width: 768px) {
+
+.dp-container {
+    height: auto !important;
+  }
+
+
+  .device-pulse-section {
+    padding: 40px 16px;
+  }
+
+  .dp-title {
+    font-size: 24px;
+  }
+
+  .dp-subtitle {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .dp-carousel-wrapper {
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .dp-tabs-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; 
+  }
+
+  .dp-tab-item {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  /* Completely hides desktop Safari header elements cleanly on mobile viewports */
+  .dp-browser-header {
+    display: none !important;
+  }
+
+  .dp-browser-mockup {
+    border-radius: 8px;
+    margin-bottom: 24px;
+    border: 1px solid #E2E8F0;
+  }
+
+  .dp-browser-viewport {
+    aspect-ratio: 16 / 9;
+  }
+
+  .dp-cta-text {
+    font-size: 13px;
+  }
+
+  .dp-cta-button {
+    width: 100%;
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+}
