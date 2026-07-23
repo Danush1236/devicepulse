@@ -63,7 +63,7 @@ export default function Footer() {
           <div className="brand-col">
             <div className="logo">
               <img 
-                src="/Images/Home/logo.png"
+                src="/images/Home/logo.png"
                 alt="DevicePulse.AI logo" 
                 className="logo-img" 
                 width="160"
