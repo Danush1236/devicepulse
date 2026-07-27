@@ -1,64 +1,79 @@
 "use client";
+
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, RotateCcw, Share, Star, Puzzle, MoreVertical, Lock } from "lucide-react";
+import { 
+  ChevronLeft, 
+  ChevronRight, 
+  RotateCcw, 
+  Share, 
+  Star, 
+  Puzzle, 
+  MoreVertical, 
+  Lock 
+} from "lucide-react";
 import "./DevicePulseFeature.css";
 
-const features = [
+// Static features array placed outside component
+const FEATURES = [
   {
     id: 1,
     title: "Real-Time Device Monitoring",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-32124-large.mp4",
+    videoUrl: "/images/Home/1.mp4",
   },
   {
     id: 2,
     title: "AI Root Cause Analysis",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-network-connection-lines-and-dots-39712-large.mp4",
+    videoUrl: "/images/Home/3.mp4",
   },
   {
     id: 3,
-    title: "AI Troubleshooting Assistant",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-security-system-monitoring-screens-34288-large.mp4",
+    title: "Report History",
+    videoUrl: "/images/Home/2.mp4",
   },
   {
     id: 4,
     title: "ITSM Workflow Integration",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-technological-futuristic-interface-hud-background-39977-large.mp4",
+    videoUrl: "/images/Home/4.mp4",
   },
 ];
 
 export default function DevicePulse() {
-  const [activeTab, setActiveTab] = useState(features[0]);
+  const [activeTab, setActiveTab] = useState(FEATURES[0]);
   const scrollContainerRef = useRef(null);
   const videoRef = useRef(null);
 
+  // Reload and safely play video when active tab changes
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.load();
+      videoRef.current.play().catch(() => {
+        // Autoplay policy fallback (safely handle muted playback requirement)
+      });
     }
   }, [activeTab]);
 
   const handleFeatureChange = (direction) => {
-    const currentIndex = features.findIndex((feature) => feature.id === activeTab.id);
+    const currentIndex = FEATURES.findIndex((feature) => feature.id === activeTab.id);
     let nextIndex;
 
     if (direction === "left") {
-      nextIndex = currentIndex === 0 ? features.length - 1 : currentIndex - 1;
+      nextIndex = currentIndex === 0 ? FEATURES.length - 1 : currentIndex - 1;
     } else {
-      nextIndex = currentIndex === features.length - 1 ? 0 : currentIndex + 1;
+      nextIndex = currentIndex === FEATURES.length - 1 ? 0 : currentIndex + 1;
     }
 
-    setActiveTab(features[nextIndex]);
+    const nextFeature = FEATURES[nextIndex];
+    setActiveTab(nextFeature);
 
-    if (scrollContainerRef.current) {
-      const activeTabElement = scrollContainerRef.current.children[nextIndex];
-      if (activeTabElement) {
-        activeTabElement.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "center",
-        });
-      }
+    // Scroll active tab into view
+    const activeTabElement = scrollContainerRef.current?.children[nextIndex];
+    if (activeTabElement) {
+      activeTabElement.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
     }
   };
 
@@ -85,43 +100,45 @@ export default function DevicePulse() {
         {/* Feature Navigation Carousel */}
         <div className="dp-carousel-wrapper">
           <button 
+            type="button"
             className="dp-arrow-btn left" 
             onClick={() => handleFeatureChange("left")}
             aria-label="Previous Feature"
           >
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
+            <ChevronLeft size={20} />
           </button>
 
-          <div className="dp-tabs-container" ref={scrollContainerRef}>
-            {features.map((feature) => (
-              <button
-                key={feature.id}
-                className={`dp-tab-item ${activeTab.id === feature.id ? "active" : ""}`}
-                onClick={() => setActiveTab(feature)}
-              >
-                {feature.title}
-              </button>
-            ))}
+          <div className="dp-tabs-container" ref={scrollContainerRef} role="tablist">
+            {FEATURES.map((feature) => {
+              const isActive = activeTab.id === feature.id;
+              return (
+                <button
+                  key={feature.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`dp-tab-item ${isActive ? "active" : ""}`}
+                  onClick={() => setActiveTab(feature)}
+                >
+                  {feature.title}
+                </button>
+              );
+            })}
           </div>
 
           <button 
+            type="button"
             className="dp-arrow-btn right" 
             onClick={() => handleFeatureChange("right")}
             aria-label="Next Feature"
           >
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
+            <ChevronRight size={20} />
           </button>
         </div>
 
-        {/* Real Apple Safari Mockup Window */}
+        {/* Safari Mockup Window */}
         <div className="dp-browser-mockup">
-          {/* Unified Apple Safari Header Row */}
           <div className="dp-browser-header">
-            
             {/* Left Zone: Window Control Dots + Navigation */}
             <div className="dp-header-left">
               <div className="dp-window-controls">
@@ -136,7 +153,7 @@ export default function DevicePulse() {
               </div>
             </div>
 
-            {/* Center Zone: Perfect Centered URL Input */}
+            {/* Center Zone: URL Display */}
             <div className="dp-address-input">
               <span className="dp-lock-icon"><Lock size={12} /></span>
               <span className="dp-url-text">devicepulse.ai</span>
@@ -151,7 +168,7 @@ export default function DevicePulse() {
             </div>
           </div>
 
-          {/* Viewport Area containing the video player */}
+          {/* Viewport Area */}
           <div className="dp-browser-viewport">
             <video 
               ref={videoRef}
@@ -175,7 +192,7 @@ export default function DevicePulse() {
             <strong style={{ fontWeight: 600 }}>DevicePulse.AI</strong> can simplify your operations.
           </p>
           <Link href="/Book-demo">
-            <button className="dp-cta-button">
+            <button type="button" className="dp-cta-button">
               Request A Demo
             </button>
           </Link>

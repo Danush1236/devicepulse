@@ -120,15 +120,15 @@
   flex-direction: column;
 }
 
-.stat-number {
+.hero .stat-number {
   color: var(--text-white);
   font-size: 30px;
   font-weight: 600;
   line-height: 1.2;
 }
 
-.stat-label {
-  color: #64748b;
+.hero .stat-label {
+  color: var(--text-white);
   font-size: 14px;
   margin-top: 4px;
 }

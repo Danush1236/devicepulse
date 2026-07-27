@@ -110,13 +110,18 @@ export default function Hero() {
         </p>
 
         <div className="hero-buttons">
-          <button
-            type="button"
-            className="primary-btn"
-            aria-label="See how DevicePulse AI works"
-          >
-            See How It Works
-          </button>
+         <button
+          type="button"
+          className="primary-btn"
+          aria-label="See how DevicePulse AI works"
+          onClick={() => {
+            document.getElementById("HowItWork")?.scrollIntoView({
+              behavior: "smooth",
+            });
+          }}
+        >
+          See How It Works
+        </button>
 
           <button
             type="button"

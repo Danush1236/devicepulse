@@ -1,67 +1,17 @@
-"use client";
-
-import dynamic from "next/dynamic";
-
-// Critical above-the-fold components loaded immediately for low LCP
+// Keep this file as a Server Component (NO "use client")
 import Navbar from "@/components/Navbar/Navbar";
 import Hero from "@/components/hero/Hero";
-
-// Non-critical interactive floating widget loaded client-only to reduce TBT
-const WhatsAppWidget = dynamic(
-  () => import("@/components/WhatsAppWidget/WhatsAppWidget"),
-  { ssr: false }
-);
-
-// Dynamic Lazy Imports for below-the-fold sections
-const ProblemSection = dynamic(
-  () => import("@/components/Problem/ProblemSection"),
-  { loading: () => <div className="min-h-[600px] w-full bg-slate-50/50" /> }
-);
-
-const DeviceTimeline = dynamic(
-  () => import("@/components/DayInLife/DeviceTimeline"),
-  { loading: () => <div className="min-h-[700px] w-full bg-white" /> }
-);
-
-const DevicePulseFeature = dynamic(
-  () => import("@/components/DevicePulseFeature/DevicePulseFeature"),
-  { loading: () => <div className="min-h-[700px] w-full bg-slate-50/50" /> }
-);
-
-const FeaturesSection = dynamic(
-  () => import("@/components/MainFeaturesSection/FeaturesSection"),
-  { loading: () => <div className="min-h-[800px] w-full bg-white" /> }
-);
-
-const HowItWorksTimeline = dynamic(
-  () => import("@/components/HowItWork/howitwork"),
-  { loading: () => <div className="min-h-[800px] w-full bg-slate-50/50" /> }
-);
-
-const DifferenceSection = dynamic(
-  () => import("@/components/DifferenceSection/DifferenceSection"),
-  { loading: () => <div className="min-h-[700px] w-full bg-white" /> }
-);
-
-const PartnersSection = dynamic(
-  () => import("@/components/PartnersSection/PartnersSection"),
-  { loading: () => <div className="min-h-[500px] w-full bg-slate-50/50" /> }
-);
-
-const CtaBanner = dynamic(
-  () => import("@/components/CTABanner/CtaBanner"),
-  { loading: () => <div className="min-h-[300px] w-full bg-indigo-600/10" /> }
-);
-
-const FaqSection = dynamic(
-  () => import("@/components/FAQ/FaqSection"),
-  { loading: () => <div className="min-h-[600px] w-full bg-white" /> }
-);
-
-const Footer = dynamic(
-  () => import("@/components/Footer/Footer"),
-  { loading: () => <div className="min-h-[400px] w-full bg-slate-900" /> }
-);
+import WhatsAppWidget from "@/components/WhatsAppWidget/WhatsAppWidget";
+import ProblemSection from "@/components/Problem/ProblemSection";
+import DeviceTimeline from "@/components/DayInLife/DeviceTimeline";
+import DevicePulseFeature from "@/components/DevicePulseFeature/DevicePulseFeature";
+import FeaturesSection from "@/components/MainFeaturesSection/FeaturesSection";
+import HowItWorksTimeline from "@/components/HowItWork/howitwork";
+import DifferenceSection from "@/components/DifferenceSection/DifferenceSection";
+import PartnersSection from "@/components/PartnersSection/PartnersSection";
+import CtaBanner from "@/components/CTABanner/CtaBanner";
+import FaqSection from "@/components/FAQ/FaqSection";
+import Footer from "@/components/Footer/Footer";
 
 export default function HomePageClient() {
   return (
@@ -88,11 +38,11 @@ export default function HomePageClient() {
         <HowItWorksTimeline />
       </section>
 
+      <PartnersSection />
+
       <section id="DifferenceSection">
         <DifferenceSection />
       </section>
-
-      <PartnersSection />
 
       <CtaBanner />
 

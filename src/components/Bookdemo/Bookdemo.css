@@ -26,7 +26,7 @@
 }
 
 .dpf-brand {
-  color: #2A7CED;
+  color: var(--primary);
 }
 
 .dpf-grid {
@@ -106,7 +106,7 @@
   color: var(--text-muted);
   line-height: 1.6;
   margin: 0 0 28px;
-  max-width: 520px;
+  max-width: 560px;
 }
 
 .dpf-card {
@@ -117,19 +117,35 @@
   box-shadow: 0 10px 40px rgba(20, 30, 60, 0.06);
 }
 
-.dpf-card-title {
-  font-size: 19px;
+/* ---------- CATEGORY SECTIONS ---------- */
+.dpf-section {
+  margin-bottom: 32px;
+}
+
+.dpf-section:last-of-type {
+  margin-bottom: 24px;
+}
+
+.dpf-section-title {
+  font-size: 18px;
   font-weight: 600;
-  margin: 0 0 16px;
+  margin: 0 0 4px;
   color: var(--text);
+}
+
+.dpf-section-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 14px;
 }
 
 .dpf-divider {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 0 0 24px;
+  margin: 0 0 20px;
 }
 
+/* ---------- FIELD LAYOUT ---------- */
 .dpf-field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -142,6 +158,10 @@
   flex-direction: column;
 }
 
+.dpf-full-field {
+  margin-bottom: 20px;
+}
+
 .dpf-label {
   font-size: 13.5px;
   font-weight: 600;
@@ -149,7 +169,7 @@
   margin-bottom: 8px;
 }
 
-/* ---------- ICON EXTENSIONS ---------- */
+/* ---------- INPUTS & ICONS ---------- */
 .dpf-input-wrapper {
   position: relative;
   display: flex;
@@ -161,11 +181,10 @@
   position: absolute;
   left: 14px;
   color: var(--placeholder);
-  pointer-events: none; /* Allows clicks to pass through to the input */
+  pointer-events: none;
   transition: color 0.15s ease;
 }
 
-/* Highlight icon color slightly when focused */
 .dpf-input-wrapper:focus-within .dpf-input-icon {
   color: var(--primary);
 }
@@ -178,7 +197,6 @@
   top: 14px;
 }
 
-/* Makes room for the icon on the left */
 .dpf-has-icon {
   padding-left: 42px !important;
 }
@@ -220,25 +238,23 @@
   cursor: pointer;
 }
 
-.dpf-select:invalid {
-  color: var(--placeholder);
-}
-
 .dpf-textarea {
   resize: vertical;
   min-height: 96px;
-  font-family: 'Poppins', sans-serif;
 }
 
-.dpf-full-field {
-  margin-bottom: 22px;
+/* ---------- CHECKBOX ---------- */
+.dpf-checkbox-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
 }
 
 .dpf-checkbox-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 28px;
 }
 
 .dpf-checkbox {
@@ -256,9 +272,11 @@
   line-height: 1.55;
 }
 
+/* ---------- BUTTONS & ACTIONS ---------- */
 .dpf-actions {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .dpf-btn {
@@ -266,12 +284,16 @@
   background: var(--primary);
   color: #fff;
   border: none;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 14px 32px;
+  border-radius: 32px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 28px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: background 0.15s ease, transform 0.1s ease;
+  width: 100%;
 }
 
 .dpf-btn:hover {
@@ -279,7 +301,12 @@
 }
 
 .dpf-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.99);
+}
+
+.dpf-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .dpf-btn:focus-visible,
@@ -288,21 +315,26 @@
   outline-offset: 2px;
 }
 
-
-/* Form Field Container & Errors Layout */
-.dpf-field {
-  display: flex;
-  flex-direction: column;
-  position: relative;
+.dpf-helper-text {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
 }
 
-/* Red outline highlight for input failure */
-.dpf-input-wrapper.dpf-input-error-state {
+.dpf-helper-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- ERRORS & ALERTS ---------- */
+.dpf-input-wrapper.dpf-input-error-state .dpf-input,
+.dpf-input-wrapper.dpf-input-error-state .dpf-select {
   border-color: #ef4444 !important;
   box-shadow: 0 0 0 1px #ef4444;
 }
 
-/* Inline typography styles for error notes */
 .dpf-error-text {
   color: #ef4444;
   font-size: 0.75rem;
@@ -312,25 +344,18 @@
   align-items: center;
 }
 
-.dpf-checkbox-column {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .dpf-error-text.choice-error {
-  margin-left: 28px; /* Matches layout checkbox alignment offsets */
+  margin-left: 28px;
 }
 
-/* Global Alert Banners styled for Success & Error states */
 .dpf-alert {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.875rem;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -347,9 +372,7 @@
   color: #15803d;
 }
 
-
-
-/* ---------- TABLET ---------- */
+/* ---------- BREAKPOINTS ---------- */
 @media (max-width: 1024px) {
   .dpf-wrapper {
     padding: 40px 32px;
@@ -377,10 +400,9 @@
   }
 }
 
-/* ---------- MOBILE ---------- */
 @media (max-width: 640px) {
   .dpf-wrapper {
-    padding: 28px 18px;
+    padding: 28px 16px;
   }
 
   .dpf-grid {
@@ -407,20 +429,22 @@
 
   .dpf-heading {
     font-size: 23px;
+    text-align: center;
   }
 
   .dpf-subheading {
     font-size: 14px;
     margin-bottom: 20px;
+    text-align: center;
   }
 
   .dpf-card {
-    padding: 22px 18px;
+    padding: 22px 16px;
     border-radius: 14px;
   }
 
-  .dpf-card-title {
-    font-size: 17px;
+  .dpf-section-title {
+    font-size: 16px;
   }
 
   .dpf-field-row {
@@ -430,99 +454,21 @@
   }
 
   .dpf-full-field {
-    margin-bottom: 18px;
-    gap: 16px;
-  }
-
-  .dpf-actions {
-    justify-content: stretch;
-  }
-
-  .dpf-btn {
-    width: 100%;
+    margin-bottom: 16px;
   }
 }
 
-@keyframes dpfShimmer {
-  0% {
-    background-position: -468px 0;
-  }
-  100% {
-    background-position: 468px 0;
-  }
+/* Split input row for Currency + Amount */
+.dpf-currency-split {
+  display: flex;
+  gap: 10px;
 }
 
-/* Base style applied to all skeleton element placeholders */
-.dpf-skeleton {
-  background: #f6f7f8;
-  background: linear-gradient(
-    to right,
-    #f6f7f8 8%,
-    #edeef1 18%,
-    #f6f7f8 33%
-  );
-  background-size: 800px 104px;
-  animation: dpfShimmer 1.2s linear infinite forwards;
-  border-radius: 6px;
-  display: inline-block;
+.dpf-currency-select {
+  flex: 0 0 100px; /* Fixed width for LKR / USD dropdown */
+  padding-left: 14px !important; /* No icon needed inside small currency drop */
 }
 
-/* Specific component placeholders matching the layout */
-.dpf-skeleton-mockup {
-  width: 100%;
-  height: 380px;
-  border-radius: 12px;
-}
-
-.dpf-skeleton-title {
-  width: 70%;
-  height: 32px;
-  margin-bottom: 12px;
-}
-
-.dpf-skeleton-text {
-  width: 100%;
-  height: 14px;
-  margin-bottom: 8px;
-}
-
-.dpf-skeleton-text.short {
-  width: 80%;
-}
-
-.dpf-skeleton-label {
-  width: 110px;
-  height: 14px;
-  margin-bottom: 8px;
-}
-
-.dpf-skeleton-input {
-  width: 100%;
-  height: 44px;
-  border-radius: 8px;
-}
-
-.dpf-skeleton-textarea {
-  width: 100%;
-  height: 90px;
-  border-radius: 8px;
-}
-
-.dpf-skeleton-logo {
-  width: 100px;
-  height: 36px;
-  border-radius: 6px;
-}
-
-.dpf-skeleton-checkbox {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-
-.dpf-skeleton-button {
-  width: 180px;
-  height: 48px;
-  border-radius: 8px;
+.dpf-currency-split .dpf-input-wrapper {
+  flex: 1;
 }

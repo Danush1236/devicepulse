@@ -1,4 +1,5 @@
-"Use client";
+"use client";
+
 import Link from "next/link";
 import React from "react";
 import "./ctabanner.css";
@@ -8,14 +9,14 @@ const DevicePulseCTA = () => {
     <section className="pulse-cta" aria-labelledby="cta-title">
       <div className="pulse-cta__wrapper">
         
-        {/* Visual Graphics Background/Section*/}
+        {/* Visual Background Elements */}
         <div className="pulse-cta__visual" aria-hidden="true">
           <div className="pulse-cta__grid"></div>
           <div className="pulse-cta__card pulse-cta__card--back"></div>
           <div className="pulse-cta__card pulse-cta__card--front"></div>
         </div>
 
-        {/* Text and Interactive Content Container */}
+        {/* Content Area */}
         <div className="pulse-cta__content">
           <div className="pulse-cta__badge" role="status">
             <span className="pulse-cta__badge-indicator"></span>
@@ -27,14 +28,14 @@ const DevicePulseCTA = () => {
           </h2>
           
           <p className="pulse-cta__description">
-                Request your demo today and discover how{" "}
-                <strong style={{ fontWeight: 600 }}>DevicePulse.AI</strong>{" "}
-                helps your business manage devices smarter and faster.
-                </p>
+            Request your demo today and discover how{" "}
+            <strong className="pulse-cta__brand">DevicePulse.AI</strong>{" "}
+            helps your business manage devices smarter and faster.
+          </p>
 
-          <Link href="/Book-demo" className="pulse-cta__btn">
-          Request A Demo
-        </Link>
+          <Link href="/book-demo" className="pulse-cta__btn">
+            Request A Demo
+          </Link>
         </div>
 
       </div>

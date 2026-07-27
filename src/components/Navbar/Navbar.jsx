@@ -69,17 +69,17 @@ export default function Navbar() {
         <a href="#DifferenceSection" onClick={(e) => handleNavClick(e, "DifferenceSection")}>
           Comparison
         </a>
-        <a href="/Contact-Us" onClick={() => setMenuOpen(false)}>
+        {/* <a href="/Contact-Us" onClick={() => setMenuOpen(false)}>
           Contact Us
-        </a>
+        </a> */}
 
-        <Link href="/Book-demo" className="demo-btn-link" onClick={() => setMenuOpen(false)}>
+        <Link href="/Book-demo" className="demo-btn-link desktop-only" onClick={() => setMenuOpen(false)}>
           <button>Request A Demo</button>
         </Link>
       </div>
 
       <div className="nav-actions">
-        <Link href="/Contact-Us" className="mobile-contact-icon">
+        <Link href="/Book-demo" className="mobile-contact-icon">
           <Headset size={20} strokeWidth={2} />
         </Link>
 

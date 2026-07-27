@@ -5,7 +5,7 @@ import "./WhatsAppWidget.css";
 const WhatsAppWidget = () => {
   // Country code + number without spaces, '+', or dashes
   const phoneNumber = "94750395802";
-  const message = encodeURIComponent("Hi there! I'd like to get started.");
+  const message = encodeURIComponent("Hi there! I’d like to get started with DevicePulse.AI. Can you help me understand how it can improve my operations?");
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
   return (
