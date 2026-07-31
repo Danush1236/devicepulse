@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Poppins } from "next/font/google";
 
 export const metadata = {
   metadataBase: new URL("https://devicepulse.ai"),
@@ -32,7 +33,7 @@ export const metadata = {
     siteName: "DevicePulse.AI",
     images: [
       {
-        url: "/images/seo/devicepulse-og.jpg",
+        url: "/images/Home/logo2.png",
         width: 1200,
         height: 630,
         alt: "DevicePulse.AI Dashboard",
@@ -52,10 +53,15 @@ export const metadata = {
   },
 };
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={poppins.className}>{children}</body>
     </html>
   );
 }

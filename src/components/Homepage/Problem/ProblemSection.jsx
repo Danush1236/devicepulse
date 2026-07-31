@@ -59,7 +59,6 @@ export default function ProblemSection() {
                 width={80}
                 height={80}
                 className="card-image"
-                priority
               />
             </div>
             <div className="card-content">

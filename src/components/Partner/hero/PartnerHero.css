@@ -1,0 +1,218 @@
+:root {
+  --bg-color: #031435;
+  --text-white: #ffffff;
+  --text-muted: #b0c2de;
+  --accent-blue: #2a72e5;
+  --accent-hover: #1e5cc2;
+  --white-bar: #ffffff;
+}
+
+.hero-section {
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  padding: 60px 24px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-container {
+  max-width: 1400px;
+  margin: 38 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.accent-bar {
+  width: 5px;
+  height: 36px;
+  background-color: var(--white-bar);
+  border-radius: 2px;
+}
+
+.brand-name1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.plus-sign {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+/* Device Authority Clickable Image Link */
+.partner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.partner-logo-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.partner-logo-img {
+  height: 44px; /* Adjust height based on your image dimensions */
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px; /* Smooth rounded corners matching design badge */
+}
+
+/* Typography */
+.hero-title {
+  font-size: 2.75rem;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.hero-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 0 36px 0;
+}
+
+.hero-description strong {
+  color: var(--text-white);
+}
+
+/* CTA Button */
+.cta-wrapper {
+  margin-bottom: 50px;
+}
+
+.cta-button {
+  background-color: var(--accent-blue);
+  color: var(--text-white);
+  border: none;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Stats Section */
+.stats-grid {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-value {
+  font-size: 2.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .brand-name1 {
+    font-size: 24px;
+  }
+
+  .partner-logo-img {
+    height: 38px;
+  }
+}
+
+/* Mobile (max-width: 640px) */
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 60px 20px;
+  }
+
+  .hero-header {
+    gap: 10px;
+  }
+
+  .accent-bar {
+    height: 28px;
+  }
+
+  .brand-name1 {
+    font-size: 1.35rem;
+  }
+
+  .plus-sign {
+    font-size: 1.2rem;
+  }
+
+  .partner-logo-img {
+    height: 32px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+  }
+
+  .cta-button {
+    width: 100%;
+    padding: 14px 0;
+  }
+
+  .cta-wrapper {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .stat-divider {
+    width: 100%;
+    height: 1px;
+  }
+}

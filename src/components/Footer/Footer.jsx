@@ -1,5 +1,5 @@
-"use client";
 
+"use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -119,7 +119,7 @@ export default function Footer() {
           <div className="brand-col">
             <Link href="/" className="logo">
               <Image 
-                src="/Images/Home/logo.png"
+                src="/images/Home/logo.png"
                 alt="DevicePulse.AI logo" 
                 className="logo-img" 
                 width={150}

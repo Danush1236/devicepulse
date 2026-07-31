@@ -1,0 +1,178 @@
+/* Inherits 'Poppins' from layout */
+
+.kb-section {
+  width: 100%;
+  padding: 80px 24px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+.kb-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header Styles */
+.kb-header {
+  text-align: center;
+  max-width: 760px;
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background-color: #eef5ff;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.kb-dot {
+width: 8px;
+  height: 8px;
+  background-color: #10C45D;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  animation: pulse-green 2s infinite;
+}
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 196, 93, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 196, 93, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 196, 93, 0);
+  }
+}
+
+
+.kb-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.3;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.01em;
+}
+
+.kb-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Grid Layout */
+.kb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+/* Card Styles */
+.kb-card {
+  background-color: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 20px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kb-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03);
+}
+
+.kb-card-number {
+  font-size: 48px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.kb-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+  margin: 0 0 16px 0;
+}
+
+.kb-card-description {
+  font-size: 15px;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .kb-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .kb-section {
+    padding: 48px 16px;
+  }
+
+  .kb-header {
+    margin-bottom: 36px;
+  }
+
+  .kb-title {
+    font-size: 24px;
+  }
+
+  .kb-subtitle {
+    font-size: 14px;
+  }
+
+  .kb-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .kb-card {
+    padding: 28px 24px;
+  }
+
+  .kb-card-number {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+
+  .kb-card-title {
+    font-size: 18px;
+  }
+}
