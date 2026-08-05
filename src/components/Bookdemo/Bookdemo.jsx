@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback, useMemo, useEffect } from "react";
 import Image from "next/image";
 import { 
   User, 
@@ -30,6 +30,11 @@ const TRUSTED_LOGOS = [
 ];
 
 export default function DemoBookingForm() {
+  // --- LOADING STATES ---
+  const [isLoading, setIsLoading] = useState(true);
+  const [isImageLoading, setIsImageLoading] = useState(true);
+
+  // --- FORM STATES ---
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({
     firstName: "",
@@ -40,11 +45,11 @@ export default function DemoBookingForm() {
     companyWebsite: "",
     headquartersAddress: "",
     numberOfEmployees: "",
-    annualRevenueCurrency: "USD", // Default currency
-    annualRevenueAmount: "",      // Input amount
+    annualRevenueCurrency: "USD",
+    annualRevenueAmount: "",
     numberOfLocations: "",
     devicesToManage: "",
-    deviceTypes: "",              // Select options from list
+    deviceTypes: "",
     additionalRequirements: "",
     agree: false,
   });
@@ -53,9 +58,16 @@ export default function DemoBookingForm() {
   const [touched, setTouched] = useState({});
   const [submitStatus, setSubmitStatus] = useState({ type: "", message: "" });
 
+  // Simulate initial data/page load for the Skeleton
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const validateSingleField = useCallback((name, value) => {
     switch (name) {
-      /* Required Fields */
       case "firstName":
         if (!value.trim()) return "First name is required";
         return "";
@@ -78,8 +90,6 @@ export default function DemoBookingForm() {
       case "agree":
         if (!value) return "You must confirm to proceed";
         return "";
-
-      /* Optional Fields (Validated if value is present) */
       case "phone":
         if (value && !/^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/.test(value)) {
           return "Enter a valid phone number";
@@ -87,7 +97,7 @@ export default function DemoBookingForm() {
         return "";
       case "companyWebsite":
         if (value && !/^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/i.test(value)) {
-          return "Enter a valid web URL (e.g., https://company.com)";
+          return "Enter a valid web URL";
         }
         return "";
       case "annualRevenueAmount":
@@ -160,14 +170,12 @@ export default function DemoBookingForm() {
     const calendarUrl = `https://calendar.google.com/calendar/appointments/schedules/${scheduleId}?cn=${encodeURIComponent(fullName)}&em=${encodeURIComponent(form.email)}`;
     
     const calendarWindow = window.open("about:blank", "_blank");
-
     setIsSubmitting(true);
 
     try {
       if (calendarWindow) {
         calendarWindow.location.href = calendarUrl;
       }
-
       setSubmitStatus({ 
         type: "success", 
         message: "Details saved! Redirecting to select a meeting slot..." 
@@ -197,6 +205,46 @@ export default function DemoBookingForm() {
     ));
   }, []);
 
+  // --- SKELETON RENDER ---
+  if (isLoading) {
+    return (
+      <div className="dpf-wrapper">
+        <div className="dpf-grid">
+          <div className="dpf-left">
+            <div className="dpf-skeleton dpf-skeleton-image" style={{ marginBottom: "48px" }} />
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div className="dpf-skeleton dpf-skeleton-text" style={{ width: "60%", marginBottom: "28px" }} />
+              <div className="dpf-logo-row" style={{ width: "100%", gap: "32px", justifyContent: "center" }}>
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="dpf-skeleton" style={{ width: "70px", height: "40px", borderRadius: "8px" }} />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="dpf-right">
+            <div className="dpf-skeleton dpf-skeleton-heading" />
+            <div className="dpf-skeleton dpf-skeleton-text" style={{ marginBottom: "28px", height: "48px" }} />
+            <div className="dpf-card">
+              <div className="dpf-skeleton dpf-skeleton-text" style={{ width: "30%", height: "24px", marginBottom: "8px" }} />
+              <div className="dpf-skeleton dpf-skeleton-text" style={{ width: "50%", marginBottom: "24px" }} />
+              <div className="dpf-field-row">
+                <div className="dpf-skeleton dpf-skeleton-input" />
+                <div className="dpf-skeleton dpf-skeleton-input" />
+              </div>
+              <div className="dpf-field-row">
+                <div className="dpf-skeleton dpf-skeleton-input" />
+                <div className="dpf-skeleton dpf-skeleton-input" />
+              </div>
+              <div className="dpf-skeleton dpf-skeleton-input" style={{ marginBottom: "32px", height: "80px" }} />
+              <div className="dpf-skeleton dpf-skeleton-input" style={{ height: "50px", borderRadius: "32px", marginTop: "24px" }} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // --- MAIN RENDER ---
   return (
     <div className="dpf-wrapper">
       <div className="dpf-grid">
@@ -204,14 +252,20 @@ export default function DemoBookingForm() {
         {/* LEFT SIDE */}
         <div className="dpf-left">
           <div className="dpf-mockup">
+            {/* Image specific skeleton while Next.js loads the source */}
+            {isImageLoading && (
+              <div className="dpf-skeleton dpf-skeleton-image" style={{ position: "absolute", top: 0, left: 0 }} />
+            )}
             <Image
               className="dpf-mockup-img"
               src="/images/Bookdemo/demo.svg"
               alt="DevicePulse.AI dashboard preview"
-              priority
+              
               width={600}
               height={400}
               sizes="(max-width: 1024px) 100vw, 50vw"
+              onLoad={() => setIsImageLoading(false)}
+              style={{ opacity: isImageLoading ? 0 : 1, transition: "opacity 0.3s ease" }}
             />
           </div>
 
@@ -230,7 +284,6 @@ export default function DemoBookingForm() {
           <h1 className="dpf-heading">
             Book Your Personalized <span className="dpf-brand">DevicePulse.AI</span> Demo
           </h1>
-
           <p className="dpf-subheading">
             Tell us about your organization so we can tailor the live demonstration to your technical requirements and fleet scope.
           </p>
@@ -442,7 +495,6 @@ export default function DemoBookingForm() {
                   )}
                 </div>
 
-                {/* ANNUAL REVENUE WITH USD/LKR CURRENCY SELECTOR */}
                 <div className="dpf-field">
                   <label htmlFor="dpf-annualRevenueAmount" className="dpf-label">Annual Revenue</label>
                   <div className="dpf-currency-split">
@@ -532,7 +584,6 @@ export default function DemoBookingForm() {
                   )}
                 </div>
 
-                {/* DEVICE TYPES DROPDOWN */}
                 <div className="dpf-field">
                   <label htmlFor="dpf-deviceTypes" className="dpf-label">Device Types</label>
                   <div className="dpf-input-wrapper">

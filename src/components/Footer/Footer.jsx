@@ -94,7 +94,7 @@ export default function Footer() {
         <div className="status-strip">
           <div className="status-badge">
             <span className="pulse-dot" aria-hidden="true"></span>
-            <span className="badge-text">Live System Monitor</span>
+            <span className="badge-texta">Live System Monitor</span>
           </div>
 
           <div className="stats-container">
@@ -119,12 +119,12 @@ export default function Footer() {
           <div className="brand-col">
             <Link href="/" className="logo">
               <Image 
-                src="/images/Home/logo.png"
+                src="/images/Home/logo.webp"
                 alt="DevicePulse.AI logo" 
                 className="logo-img" 
                 width={150}
                 height={40}
-                priority={false}
+                
               />
             </Link>
             <p>

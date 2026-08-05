@@ -1,27 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+.partners-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 64px 20px;
+  display: flex;
+  justify-content: center;
+}
 
-/* Container styling */
 .partners-container {
-  font-family: 'Poppins', sans-serif;
-  background-color: #f4f6f8; /* Matches the subtle off-white background */
-  padding: 60px 20px;
+  max-width: 1200px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  width: 100%;
-  box-sizing: border-box;
 }
 
-/* "PARTNERS" Badge */
+/* Header Tag */
 .partners-tag {
-  background-color: #e3effd;
-  border: 1px solid #b2d3fd;
-  border-radius: 20px;
-  padding: 4px 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  background-color: #e0f2fe;
+  padding: 6px 16px;
+  border-radius: 9999px;
   margin-bottom: 20px;
 }
 
@@ -38,115 +38,315 @@
 .tag-text {
   font-size: 12px;
   font-weight: 600;
-  color: #2a7ced; /* Primary Blue */
-  letter-spacing: 0.5px;
+  color: #2563eb;
+  letter-spacing: 0.05em;
 }
 
 /* Headings */
 .partners-heading {
   font-size: 32px;
   font-weight: 600;
-  color: #2b2c2c; 
-  margin: 0 0 12px 0;
-  line-height: 1.3;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 12px;
 }
 
 .highlight-blue {
-  color: #2a7ced; 
+  color: #2563eb;
 }
 
 .partners-subtext {
-  font-size: 16px;
-  font-weight: 400;
-  color: #64748b; 
-  margin: 0 0 48px 0;
-  max-width: 600px;
-  line-height: 1.5;
+  max-width: 760px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #64748b;
+  margin-bottom: 40px;
 }
 
-.partners-subtext strong {
-  color: #2b2c2c;
-  font-weight: 600;
-}
-
-/* Logos Grid Layout */
-.partners-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
+/* Top 4 Partner Cards Grid */
+.top-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   width: 100%;
-  max-width: 1200px;
+  margin-bottom: 24px;
 }
 
-/* Individual Logo Card wrapper */
-.logo-card {
-  background: #ffffff;
-  border-radius: 12px;
-  width: 140px;
-  height: 80px;
+.partner-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
+}
+
+.partner-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* Top Card Logos Wrapper */
+.logo-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-sizing: border-box;
 }
 
-.logo-card:hover {
-  transform: translateY(-2px);
+.partner-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 6px;
 }
 
-.partner-logo {
-  max-width: 100%;
-  max-height: 100%;
+.partner-subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* Main Detail Card */
+.detail-card {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 48px 40px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
+/* Dynamic Brand Integration Header Logos */
+.brand-integration-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.brand-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-brand-logo {
+  width: auto;
+  height: 72px;
+  max-width: 280px;
   object-fit: contain;
 }
 
-/* --- Responsive Breakpoints --- */
+.detail-brand-logo.partner-logo-sized {
+  height: 60px;
+  max-width: 240px;
+}
 
-/* Tablets (max-width: 992px) */
-@media (max-width: 992px) {
-  .partners-heading {
-    font-size: 28px;
+.plus-sign {
+  font-size: 32px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.detail-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.detail-description {
+  max-width: 640px;
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* Features Grid */
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.check-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+/* Action Button */
+.btn-wrapper {
+  margin-bottom: 40px;
+}
+
+.learn-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.learn-more-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Powered By Section */
+.powered-by-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #f1f5f9;
+  width: 100%;
+  padding-top: 32px;
+}
+
+.powered-by-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+
+.powered-by-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+.powered-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.powered-logo {
+  width: auto;
+  height: 42px;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+/* Responsive Media Queries */
+
+/* Tablet View */
+@media (max-width: 1024px) {
+  .top-partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .logo-wrapper {
+    width: 100px;
+    height: 100px;
   }
   
-  .partners-grid {
-    gap: 16px;
-    max-width: 90%;
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    text-align: left;
+    gap: 16px 24px;
+  }
+
+  .detail-brand-logo {
+    height: 56px;
   }
   
-  .logo-card {
-    width: 130px;
-    height: 75px;
+  .detail-brand-logo.partner-logo-sized {
+    height: 48px;
+  }
+
+  .powered-logo {
+    height: 34px;
   }
 }
 
-/* Mobile Devices (max-width: 576px) */
-@media (max-width: 576px) {
-  .partners-container {
+/* Mobile View */
+@media (max-width: 640px) {
+  .partners-section {
     padding: 40px 16px;
   }
 
   .partners-heading {
-    font-size: 22px;
+    font-size: 24px;
   }
 
-  .partners-subtext {
-    font-size: 14px;
-    margin-bottom: 32px;
+  .top-partners-grid {
+    grid-template-columns: 1fr;
   }
 
-  .partners-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+  .logo-wrapper {
+    width: 90px;
+    height: 90px;
+  }
+
+  .detail-card {
+    padding: 32px 16px 24px 16px;
+  }
+
+  .brand-integration-header {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .detail-brand-logo {
+    height: 44px;
+  }
+
+  .detail-brand-logo.partner-logo-sized {
+    height: 38px;
+  }
+
+  .plus-sign {
+    font-size: 24px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
     gap: 12px;
   }
 
-  .logo-card {
-    width: 100%; 
-    height: 70px;
-    padding: 10px 16px;
+  .powered-by-logos {
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .powered-logo {
+    height: 28px;
   }
 }

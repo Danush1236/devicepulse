@@ -20,7 +20,8 @@ export default function Page() {
     <>
       <Navbar />
       <main>
-        <PartnerHero />
+        {/* Force remount on load by passing a fixed key or component-level key */}
+        <PartnerHero key="partner-hero" />
         <DeviceTrustSection />
         <WhyPartner />
         <PartnerBanner />

@@ -1,7 +1,9 @@
-
+// Keep this file as a Server Component (NO "use client")
 import dynamic from "next/dynamic";
+
 import Navbar from "@/components/Navbar/Navbar";
 import Hero from "@/components/Homepage/hero/Hero";
+
 
 const WhatsAppWidget = dynamic(
   () => import("@/components/WhatsAppWidget/WhatsAppWidget"),

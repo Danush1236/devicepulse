@@ -50,7 +50,7 @@
   flex-shrink: 0;
 }
 
-.badge-text {
+.badge-texta {
   font-size: 12px;
   font-weight: 600;
   color: var(--green-500);

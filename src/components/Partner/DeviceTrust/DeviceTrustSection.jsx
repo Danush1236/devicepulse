@@ -24,7 +24,7 @@ export default function DeviceTrustSection() {
       title: "Is My Device Who It Says It Is?",
       brand: "Device Authority · KeyScaler",
       subtext: "Device identity & certificates",
-      colorClass: "dark-blue",
+      colorClass: "purple",
       IconComponent: Lock,
       list: [
         "Every device gets a verified digital identity — automatically",
@@ -90,7 +90,7 @@ export default function DeviceTrustSection() {
                 {card.list.map((item, idx) => (
                   <li key={idx}>
                     <div className={`check-icon ${card.colorClass}`}>
-                      <CheckCircle2 size={16} strokeWidth={2} />
+                      <CheckCircle2 size={18} strokeWidth={2} />
                     </div>
                     <span>{item}</span>
                   </li>

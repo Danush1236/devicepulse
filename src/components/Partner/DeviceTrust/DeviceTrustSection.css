@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -44,7 +43,7 @@ body {
 }
 
 .pill-badge .dot {
-width: 8px;
+  width: 8px;
   height: 8px;
   background-color: #10C45D;
   border-radius: 50%;
@@ -52,6 +51,7 @@ width: 8px;
   position: relative;
   animation: pulse-green 2s infinite;
 }
+
 @keyframes pulse-green {
   0% {
     box-shadow: 0 0 0 0 rgba(16, 196, 93, 0.7);
@@ -120,6 +120,7 @@ width: 8px;
   line-height: 1;
 }
 
+/* Top Square Icons Header */
 .card-icon {
   width: 44px;
   height: 44px;
@@ -129,20 +130,20 @@ width: 8px;
   justify-content: center;
 }
 
-/* Color variations for Lucide icons */
-.card-icon.blue {
-  background-color: #eff6ff;
-  color: #2563eb;
+.card-icon svg {
+  stroke: #ffffff !important;
 }
 
-.card-icon.dark-blue {
-  background-color: #f0f6ff;
-  color: #1d4ed8;
+.card-icon.blue {
+  background-color: #2563eb;
+}
+
+.card-icon.purple {
+  background-color: #6366f1;
 }
 
 .card-icon.green {
-  background-color: #f0fdf4;
-  color: #16a34a;
+  background-color: #10b981;
 }
 
 /* --- Card Body --- */
@@ -167,12 +168,12 @@ width: 8px;
   color: #2563eb;
 }
 
-.brand-name.dark-blue {
-  color: #1e3a8a;
+.brand-name.purple {
+  color: #6366f1;
 }
 
 .brand-name.green {
-  color: #15803d;
+  color: #10b981;
 }
 
 .brand-subtext {
@@ -181,7 +182,7 @@ width: 8px;
   margin-top: 2px;
 }
 
-/* --- Checklist --- */
+/* --- Checklist Section & FIXED CHECKMARKS --- */
 .card-checklist {
   list-style: none;
   display: flex;
@@ -203,11 +204,30 @@ width: 8px;
 .check-icon {
   flex-shrink: 0;
   margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.check-icon.blue { color: #2563eb; }
-.check-icon.dark-blue { color: #1e3a8a; }
-.check-icon.green { color: #16a34a; }
+/* FIX: Lucide CheckCircle2 SVG checkmark visibility override */
+.check-icon svg {
+  border-radius: 50%;
+}
+
+.check-icon.blue svg {
+  color: #ffffff !important;
+  fill: #2563eb !important;
+}
+
+.check-icon.purple svg {
+  color: #ffffff !important;
+  fill: #6366f1 !important;
+}
+
+.check-icon.green svg {
+  color: #ffffff !important;
+  fill: #10b981 !important;
+}
 
 /* --- Footer Badges --- */
 .card-footer-badge {
@@ -220,23 +240,22 @@ width: 8px;
 }
 
 .card-footer-badge.blue {
-  background-color: #f0f7ff;
+  background-color: #eff6ff;
   color: #2563eb;
 }
 
-.card-footer-badge.dark-blue {
-  background-color: #f1f5f9;
-  color: #1e3a8a;
+.card-footer-badge.purple {
+  background-color: #eef2ff;
+  color: #6366f1;
 }
 
 .card-footer-badge.green {
-  background-color: #f0fdf4;
-  color: #15803d;
+  background-color: #ecfdf5;
+  color: #10b981;
 }
 
 /* --- Responsive Breakpoints --- */
 
-/* Tablet View */
 @media (max-width: 1024px) {
   .device-trust-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -251,7 +270,6 @@ width: 8px;
   }
 }
 
-/* Mobile View */
 @media (max-width: 640px) {
   .device-trust-container {
     padding: 40px 16px;

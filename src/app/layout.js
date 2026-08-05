@@ -33,7 +33,7 @@ export const metadata = {
     siteName: "DevicePulse.AI",
     images: [
       {
-        url: "/images/Home/logo2.png",
+        url: "/images/Home/logo2.webp",
         width: 1200,
         height: 630,
         alt: "DevicePulse.AI Dashboard",
@@ -55,7 +55,7 @@ export const metadata = {
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export default function RootLayout({ children }) {

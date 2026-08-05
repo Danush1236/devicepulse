@@ -126,16 +126,17 @@
 }
 
 /* Step Cards */
-.timeline-card {
+.partnership-card {
   flex: 1;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 20px 28px;
+  text-align: center; /* Center-aligned for desktop */
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.timeline-card:hover {
+.partnership-card:hover {
   border-color: #cbd5e1;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
@@ -194,9 +195,10 @@
     height: 18px;
   }
 
-  .timeline-card {
+  .partnership-card {
     padding: 16px 20px;
     border-radius: 12px;
+    text-align: left; /* Left-aligned for mobile */
   }
 
   .card-step {
@@ -204,6 +206,6 @@
   }
 
   .card-title {
-    font-size: 15px;
+    font-size: 16px; /* Updated to 16px on mobile */
   }
 }

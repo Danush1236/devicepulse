@@ -90,7 +90,7 @@ export default function PartnershipSteps() {
                       <IconComponent size={22} strokeWidth={1.8} />
                     </div>
                   </div>
-                  <div className="timeline-card">
+                  <div className="partnership-card">
                     <span className="card-step">{item.step}</span>
                     <p className="card-title">{item.title}</p>
                   </div>

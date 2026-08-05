@@ -20,7 +20,6 @@
   overflow: hidden; /* Clips grid overflow */
   border: 1px solid rgba(0, 150, 255, 0.2);
   box-shadow: 0 20px 40px -15px rgba(3, 17, 51, 0.7);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
 /* --- Animated Cyber Grid Background --- */

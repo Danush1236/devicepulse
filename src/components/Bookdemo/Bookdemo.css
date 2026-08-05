@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 .dpf-wrapper {
   --primary: #2A7CED;
@@ -168,6 +167,18 @@
   color: var(--text);
   margin-bottom: 8px;
 }
+
+/* ---------- CURRENCY SPLIT ---------- */
+.dpf-currency-split {
+  display: flex;
+  gap: 8px;
+}
+
+.dpf-currency-select {
+  flex-shrink: 0;
+  width: 100px;
+}
+
 
 /* ---------- INPUTS & ICONS ---------- */
 .dpf-input-wrapper {
@@ -372,6 +383,53 @@
   color: #15803d;
 }
 
+/* ---------- SKELETON ANIMATIONS & STYLES ---------- */
+@keyframes dpf-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.dpf-skeleton {
+  background: linear-gradient(
+    90deg,
+    #e1e3e6 25%,
+    #f0f2f5 37%,
+    #e1e3e6 63%
+  );
+  background-size: 200% 100%;
+  animation: dpf-shimmer 1.5s infinite linear;
+  border-radius: 8px;
+  display: block;
+}
+
+.dpf-skeleton-text {
+  height: 16px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.dpf-skeleton-heading {
+  height: 36px;
+  width: 80%;
+  margin-bottom: 16px;
+}
+
+.dpf-skeleton-input {
+  height: 44px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.dpf-skeleton-image {
+  width: 100%;
+  aspect-ratio: 600 / 400;
+  border-radius: 12px;
+}
+
 /* ---------- BREAKPOINTS ---------- */
 @media (max-width: 1024px) {
   .dpf-wrapper {
@@ -402,73 +460,26 @@
 
 @media (max-width: 640px) {
   .dpf-wrapper {
-    padding: 28px 16px;
+    padding: 24px 16px;
+  }
+  
+  .dpf-field-row {
+    grid-template-columns: 1fr;
   }
 
-  .dpf-grid {
-    gap: 36px;
+  .dpf-currency-split {
+    flex-direction: column;
   }
-
-  .dpf-mockup {
-    max-width: 320px;
-    margin-bottom: 32px;
-  }
-
-  .dpf-trusted-title {
-    font-size: 18px;
-    margin-bottom: 20px;
-  }
-
-  .dpf-logo-row {
-    gap: 20px 24px;
-  }
-
-  .dpf-logo-item {
-    height: 50px;
+  
+  .dpf-currency-select {
+    width: 100%;
   }
 
   .dpf-heading {
-    font-size: 23px;
-    text-align: center;
-  }
-
-  .dpf-subheading {
-    font-size: 14px;
-    margin-bottom: 20px;
-    text-align: center;
+    font-size: 24px;
   }
 
   .dpf-card {
-    padding: 22px 16px;
-    border-radius: 14px;
+    padding: 24px 20px;
   }
-
-  .dpf-section-title {
-    font-size: 16px;
-  }
-
-  .dpf-field-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
-  .dpf-full-field {
-    margin-bottom: 16px;
-  }
-}
-
-/* Split input row for Currency + Amount */
-.dpf-currency-split {
-  display: flex;
-  gap: 10px;
-}
-
-.dpf-currency-select {
-  flex: 0 0 100px; /* Fixed width for LKR / USD dropdown */
-  padding-left: 14px !important; /* No icon needed inside small currency drop */
-}
-
-.dpf-currency-split .dpf-input-wrapper {
-  flex: 1;
 }
