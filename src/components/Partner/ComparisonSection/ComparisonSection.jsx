@@ -72,7 +72,7 @@ export default function ComparisonSection() {
             HOW WE COMPARE
           </div>
           <h2 className="comparison-title">
-            Operators Running 10,000–100,000 Devices.
+            Operators running 10's of thousands of Devices
           </h2>
           <p className="comparison-subtitle">
             Any sector where connected devices must perform, stay trusted, and comply with regulations — without building a 24/7 internal operations team.
